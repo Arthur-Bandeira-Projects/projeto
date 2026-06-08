@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 de Junho — Dia dos Namorados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #BF1B1B;
+    --dark-red: #7A0000;
+    --cream: #F4EEE2;
+    --off-white: #F9F5EF;
+    --ink: #1C1007;
+    --blush: #EFD0D0;
+    --warm-gray: #D6CFC4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--off-white);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* grain */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.5;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 998;
+    background: var(--off-white);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 0 5vw;
+  }
+
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  /* LOGO — estilo carimbo/editorial */
+  .logo {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+    gap: 1px;
+  }
+
+  .logo-top {
+    font-family: 'Caveat', cursive;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--red);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .logo-bottom {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.5;
+  }
+
+  .logo-heart {
+    position: relative;
+    display: inline-block;
+  }
+
+  nav { display: flex; gap: 36px; align-items: center; }
+
+  nav a {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    opacity: 0.55;
+    transition: opacity 0.2s, color 0.2s;
+    position: relative;
+  }
+
+  nav a:hover { opacity: 1; }
+  nav a.active { opacity: 1; color: var(--red); }
+
+  nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--red);
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; min-height: 100vh; padding-top: 68px; }
+  .page.active { display: block; }
+
+  /* inner max width */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 5vw; }
+
+  /* ===== REVEAL ===== */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ===== TICKER ===== */
+  .ticker {
+    background: var(--red);
+    padding: 11px 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: ticker 28s linear infinite;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--cream);
+  }
+  @keyframes ticker { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+  .ticker-sep { margin: 0 24px; opacity: 0.45; }
+
+  /* ===== PAGE 1: HOME ===== */
+
+  /* Hero */
+  .hero {
+    background: var(--red);
+    padding: 90px 5vw 110px;
+    position: relative; overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 55% 45%;
+    gap: 40px; align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(244,238,226,0.55);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before { content: ''; width: 28px; height: 1.5px; background: rgba(244,238,226,0.4); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5.5vw, 6rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 strong { font-weight: 700; display: block; }
+  .hero h1 em { font-style: italic; color: var(--blush); }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.75;
+    color: rgba(244,238,226,0.7);
+    max-width: 440px; margin: 28px 0 0;
+  }
+
+  /* Scrapbook card no hero */
+  .hero-scrap {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .scrap-note {
+    background: var(--cream);
+    padding: 32px 28px;
+    transform: rotate(-3deg);
+    box-shadow: 12px 12px 0 rgba(0,0,0,0.18);
+    position: relative;
+    max-width: 260px;
+    border-top: 6px solid var(--red);
+  }
+  .scrap-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 28px, rgba(0,0,0,0.06) 28px, rgba(0,0,0,0.06) 29px
+    );
+    pointer-events: none;
+  }
+  .scrap-handwrite {
+    font-family: 'Caveat', cursive;
+    font-size: 1.55rem; font-weight: 700;
+    color: var(--red); line-height: 1.4;
+    position: relative; z-index: 1;
+  }
+  .scrap-date {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.35;
+    margin-top: 16px; position: relative; z-index: 1;
+  }
+  .scrap-sticker {
+    position: absolute;
+    font-size: 2.4rem;
+  }
+  .scrap-sticker-1 { top: -18px; right: -18px; transform: rotate(20deg); }
+  .scrap-sticker-2 { bottom: -14px; left: -14px; transform: rotate(-15deg); font-size: 1.8rem; }
+
+  .hero-wave {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 48px;
+    background: var(--off-white);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  /* seções gerais */
+  .section { padding: 80px 5vw; }
+  .section-dark { background: var(--ink); }
+  .section-cream { background: var(--cream); }
+
+  .section-eyebrow {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--red); }
+  .section-eyebrow.light { color: var(--blush); }
+  .section-eyebrow.light::before { background: var(--blush); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 400; line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--red); }
+  .section-title.light { color: var(--cream); }
+  .section-title.light em { color: var(--blush); }
+
+  /* Frases / citações */
+  .quote-strip {
+    background: var(--ink); padding: 72px 5vw;
+    text-align: center; overflow: hidden; position: relative;
+  }
+  .quote-strip::before {
+    content: '❤';
+    position: absolute; font-size: 22rem;
+    opacity: 0.025; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none; color: var(--red);
+  }
+  .quote-strip blockquote {
+    max-width: 780px; margin: 0 auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300; font-style: italic;
+    color: var(--cream); line-height: 1.35;
+    position: relative; z-index: 1;
+  }
+  .quote-strip cite {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-style: normal; font-size: 0.72rem;
+    font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(244,238,226,0.35);
+    margin-top: 20px;
+  }
+
+  /* cards de reflexão — página home */
+  .reflex-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2px; margin-top: 48px;
+  }
+  .reflex-card {
+    background: var(--cream);
+    padding: 40px 32px;
+    border: 1.5px solid var(--warm-gray);
+    position: relative;
+    transition: background 0.25s;
+  }
+  .reflex-card:hover { background: var(--blush); }
+  .reflex-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 700;
+    color: var(--red); opacity: 0.08;
+    position: absolute; top: 16px; right: 20px;
+    line-height: 1; pointer-events: none;
+  }
+  .reflex-card-icon { font-size: 2rem; margin-bottom: 18px; display: block; }
+  .reflex-card h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem; margin-bottom: 12px; line-height: 1.3;
+  }
+  .reflex-card p {
+    font-size: 0.88rem; line-height: 1.75;
+    color: rgba(28,16,7,0.65);
+  }
+
+  /* ===== PAGE 2: MENSAGENS ===== */
+  .msg-cover {
+    background: var(--blush);
+    padding: 80px 5vw 70px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .msg-cover-inner { max-width: 1200px; margin: 0 auto; }
+  .msg-cover h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400; line-height: 1.0;
+    max-width: 700px; margin-top: 12px;
+  }
+  .msg-cover h2 em { font-style: italic; color: var(--red); }
+  .msg-cover-sub {
+    font-size: 1rem; line-height: 1.75;
+    color: rgba(28,16,7,0.6);
+    max-width: 500px; margin-top: 16px;
+  }
+
+  /* gerador */
+  .gen-wrap {
+    max-width: 1200px; margin: 0 auto;
+    padding: 72px 5vw;
+    display: grid; grid-template-columns: 420px 1fr;
+    gap: 64px; align-items: start;
+  }
+  .gen-form {
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    padding: 40px 36px;
+    position: sticky; top: 88px;
+  }
+  .gen-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 600;
+    margin-bottom: 28px; line-height: 1.2;
+  }
+  .gen-form h3 em { font-style: italic; color: var(--red); }
+
+  .fgroup { margin-bottom: 20px; }
+  .fgroup label {
+    display: block; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 8px;
+  }
+  .fgroup input, .fgroup select, .fgroup textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid rgba(28,16,7,0.25);
+    background: var(--off-white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem; color: var(--ink);
+    outline: none; resize: none;
+    transition: border-color 0.2s;
+  }
+  .fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus {
+    border-color: var(--red);
+  }
+  .gen-btn {
+    width: 100%; background: var(--red); color: var(--cream);
+    border: none; padding: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s; margin-top: 6px;
+  }
+  .gen-btn:hover { background: var(--dark-red); }
+
+  .gen-loading {
+    display: none; text-align: center;
+    padding: 16px; font-size: 0.82rem;
+    font-weight: 600; letter-spacing: 0.1em;
+    color: var(--red);
+  }
+  .gen-loading.on { display: block; }
+  .spinner {
+    display: inline-block; width: 18px; height: 18px;
+    border: 2.5px solid rgba(191,27,27,0.2);
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    vertical-align: middle; margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .gen-result {
+    display: none; margin-top: 20px;
+    background: var(--off-white);
+    border-left: 4px solid var(--red);
+    padding: 20px 18px 40px;
+    position: relative;
+  }
+  .gen-result.on { display: block; }
+  .gen-result-text {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic; font-size: 1rem;
+    line-height: 1.75; color: var(--ink);
+  }
+  .gen-copy {
+    position: absolute; bottom: 10px; right: 10px;
+    background: var(--ink); color: var(--cream);
+    border: none; padding: 6px 14px;
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; font-family: 'Space Grotesk', sans-serif;
+    transition: background 0.2s;
+  }
+  .gen-copy:hover { background: var(--red); }
+
+  /* cartas / mensagens prontas */
+  .letters-col { display: flex; flex-direction: column; gap: 0; }
+  .letters-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400;
+    margin-bottom: 32px; padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--warm-gray);
+  }
+  .letter {
+    border: 1.5px solid var(--warm-gray);
+    border-top: none;
+    padding: 32px 28px;
+    position: relative;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .letter:first-of-type { border-top: 1.5px solid var(--warm-gray); }
+  .letter:hover { background: var(--cream); }
+  .letter-mood {
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 12px;
+  }
+  .letter-text {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic; font-size: 1.05rem;
+    line-height: 1.75; color: var(--ink);
+  }
+  .letter-author {
+    margin-top: 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem; color: var(--red);
+    opacity: 0.55;
+  }
+
+  /* ===== PAGE 3: ROTEIRO ===== */
+  .rot-cover {
+    background: var(--ink);
+    padding: 90px 5vw 80px;
+    position: relative; overflow: hidden;
+  }
+  .rot-cover::after {
+    content: '12';
+    position: absolute; right: 4vw; bottom: -40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28rem; font-weight: 700;
+    color: rgba(255,255,255,0.025);
+    line-height: 1; pointer-events: none;
+  }
+  .rot-cover-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .rot-cover h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 300; color: var(--cream);
+    line-height: 1.05; max-width: 680px;
+    margin-top: 14px;
+  }
+  .rot-cover h2 em { font-style: italic; color: var(--blush); }
+  .rot-cover p {
+    color: rgba(244,238,226,0.55);
+    font-size: 1rem; line-height: 1.7;
+    max-width: 480px; margin-top: 20px;
+  }
+
+  /* Timeline */
+  .timeline-section { padding: 80px 5vw; }
+  .tl-inner { max-width: 1200px; margin: 0 auto; }
+  .tl-grid {
+    margin-top: 56px;
+    display: grid; grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+  }
+  .tl-line {
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 8px;
+  }
+  .tl-line-track {
+    width: 2px; flex: 1; background: var(--red); opacity: 0.4;
+  }
+  .tl-dot {
+    width: 14px; height: 14px;
+    background: var(--red);
+    border-radius: 50%;
+    border: 3px solid var(--off-white);
+    box-shadow: 0 0 0 2px var(--red);
+    flex-shrink: 0; margin-bottom: 4px;
+  }
+  .tl-item {
+    padding-bottom: 52px;
+    position: relative;
+  }
+  .tl-item.left { text-align: right; padding-right: 32px; }
+  .tl-item.right { padding-left: 32px; }
+  .tl-time {
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 8px;
+  }
+  .tl-item h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.15rem; margin-bottom: 10px; line-height: 1.25;
+  }
+  .tl-item p {
+    font-size: 0.87rem; line-height: 1.75;
+    color: rgba(28,16,7,0.62);
+  }
+  .tl-emoji { font-size: 1.8rem; display: block; margin-bottom: 10px; }
+
+  /* reflexões página roteiro */
+  .rot-reflections {
+    background: var(--cream);
+    padding: 80px 5vw;
+    border-top: 2px solid var(--ink);
+  }
+  .rot-ref-inner { max-width: 1200px; margin: 0 auto; }
+  .rot-ref-grid {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .rot-ref-box {
+    border: 1.5px solid var(--ink);
+    padding: 32px 28px;
+    display: flex; gap: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .rot-ref-box:hover { box-shadow: 5px 5px 0 var(--red); }
+  .rot-ref-n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: var(--red); opacity: 0.18;
+    line-height: 1; flex-shrink: 0;
+  }
+  .rot-ref-box h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem; margin-bottom: 8px; line-height: 1.3;
+  }
+  .rot-ref-box p {
+    font-size: 0.87rem; line-height: 1.75;
+    color: rgba(28,16,7,0.62);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    padding: 60px 5vw 28px;
+    border-top: 3px solid var(--red);
+  }
+  .foot-inner { max-width: 1200px; margin: 0 auto; }
+  .foot-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 56px; padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .foot-logo-area .logo { margin-bottom: 14px; display: inline-flex; }
+  .foot-logo-area .logo-top { color: var(--blush); }
+  .foot-logo-area .logo-bottom { color: rgba(244,238,226,0.25); }
+  .foot-about {
+    font-size: 0.86rem; line-height: 1.75;
+    color: rgba(244,238,226,0.35); max-width: 280px;
+  }
+  .foot-col h5 {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 16px;
+  }
+  .foot-col a {
+    display: block; color: rgba(244,238,226,0.45);
+    text-decoration: none; font-size: 0.86rem;
+    margin-bottom: 10px; transition: color 0.2s;
+  }
+  .foot-col a:hover { color: var(--cream); }
+  .foot-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; padding-top: 22px;
+    font-size: 0.75rem; color: rgba(244,238,226,0.22);
+  }
+  .foot-heart { color: var(--red); }
+
+  /* ===== IDEAS PAGE ===== */
+  .cat-tab {
+    background: none; border: none;
+    color: rgba(244,238,226,0.4);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 18px 28px; cursor: pointer;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .cat-tab:hover { color: rgba(244,238,226,0.8); }
+  .cat-tab.active { color: var(--cream); border-bottom-color: var(--red); }
+
+  .ideas-section { margin-bottom: 0; }
+  .ideas-section.hidden { display: none; }
+
+  .ideas-section-header { margin-bottom: 40px; }
+
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 0;
+  }
+
+  .idea-card {
+    background: var(--cream);
+    border: 1.5px solid var(--warm-gray);
+    padding: 28px 24px 24px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .idea-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 5px 0 var(--red);
+    background: var(--off-white);
+  }
+  .idea-tag {
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red);
+  }
+  .idea-icon { font-size: 2.2rem; display: block; }
+  .idea-card h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.05rem; line-height: 1.3;
+  }
+  .idea-card p {
+    font-size: 0.86rem; line-height: 1.75;
+    color: rgba(28,16,7,0.62); flex: 1;
+  }
+  .idea-level {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(28,16,7,0.3);
+    margin-top: 6px;
+  }
+
+  .ideas-divider {
+    height: 1.5px;
+    background: var(--warm-gray);
+    margin: 64px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home');return false;">
+      <span class="logo-top">12 de junho ♥</span>
+      <span class="logo-bottom">Dia dos Namorados</span>
+    </a>
+    <nav>
+      <a href="#" class="active" id="nav-home" onclick="showPage('home');return false;">Início</a>
+      <a href="#" id="nav-mensagens" onclick="showPage('mensagens');return false;">Ideias</a>
+      <a href="#" id="nav-roteiro" onclick="showPage('roteiro');return false;">Roteiro</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== PAGE 1: HOME ===================== -->
+<div class="page active" id="page-home">
+
+  <div class="ticker">
+    <div class="ticker-track">
+      12 de junho <span class="ticker-sep">✦</span> Dia dos Namorados <span class="ticker-sep">✦</span> Aquilo que você tanto segura também te segura <span class="ticker-sep">♥</span> 12 de junho <span class="ticker-sep">✦</span> Dia dos Namorados <span class="ticker-sep">✦</span> Aquilo que você tanto segura também te segura <span class="ticker-sep">♥</span> 12 de junho <span class="ticker-sep">✦</span> Dia dos Namorados <span class="ticker-sep">✦</span> Aquilo que você tanto segura também te segura <span class="ticker-sep">♥</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">12 de junho · 2026</div>
+        <h1>
+          O amor que<br>
+          <em>segura</em><br>
+          <strong>também te segura.</strong>
+        </h1>
+        <p class="hero-desc">
+          Amor não é prisão. É o lugar onde você pousa — e de onde você tem coragem de voar. Feliz dia dos namorados.
+        </p>
+      </div>
+      <div class="hero-scrap">
+        <div class="scrap-note">
+          <div class="scrap-lines"></div>
+          <div class="scrap-handwrite">
+            "Amor da vida<br>é quem faz até<br>os dias comuns<br>virarem especiais."
+          </div>
+          <div class="scrap-date">12 · 06 · 2026</div>
+          <span class="scrap-sticker scrap-sticker-1">✦</span>
+          <span class="scrap-sticker scrap-sticker-2">★</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave"></div>
+  </section>
+
+  <!-- Reflexões -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-eyebrow reveal">Para pensar junto</div>
+      <h2 class="section-title reveal">O que o amor <em>realmente</em> é</h2>
+
+      <div class="reflex-grid">
+        <div class="reflex-card reveal">
+          <div class="reflex-card-num">1</div>
+          <span class="reflex-card-icon">🕯️</span>
+          <h3>Amor é presença, não perfeição</h3>
+          <p>Ninguém quer um parceiro perfeito — quer alguém que apareça. Que fique quando é difícil, que ria quando não precisa, que esteja lá nos momentos sem graça.</p>
+        </div>
+        <div class="reflex-card reveal" style="transition-delay:.1s">
+          <div class="reflex-card-num">2</div>
+          <span class="reflex-card-icon">🌿</span>
+          <h3>Amor que prende não sustenta</h3>
+          <p>Aquilo que você tanto segura também te segura. Relação saudável não aprisiona — amplia. Cada um cresce, e o laço entre vocês cresce junto.</p>
+        </div>
+        <div class="reflex-card reveal" style="transition-delay:.2s">
+          <div class="reflex-card-num">3</div>
+          <span class="reflex-card-icon">✍️</span>
+          <h3>Diga, não só sinta</h3>
+          <p>O amor guardado em silêncio não alimenta ninguém. Fale. Escreva. Repita. As palavras que chegam quando são ditas em voz alta têm um peso diferente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote-strip">
+    <blockquote>
+      "O amor não é olhar um para o outro — é olhar juntos na mesma direção."
+      <cite>Antoine de Saint-Exupéry</cite>
+    </blockquote>
+  </div>
+
+  <!-- Mais reflexões -->
+  <section class="section section-cream">
+    <div class="wrap">
+      <div class="section-eyebrow reveal">Sobre a data</div>
+      <h2 class="section-title reveal">12 de junho —<br><em>mais do que um dia</em></h2>
+
+      <div class="reflex-grid" style="margin-top:40px">
+        <div class="reflex-card reveal" style="background:var(--off-white)">
+          <div class="reflex-card-num">A</div>
+          <span class="reflex-card-icon">💌</span>
+          <h3>A carta que nunca enviamos</h3>
+          <p>Quantas coisas você sente mas nunca disse? O dia dos namorados é o lembrete anual para colocar em palavras o que vive em silêncio dentro de você.</p>
+        </div>
+        <div class="reflex-card reveal" style="background:var(--off-white);transition-delay:.1s">
+          <div class="reflex-card-num">B</div>
+          <span class="reflex-card-icon">🧭</span>
+          <h3>A direção importa mais que o roteiro</h3>
+          <p>Planos mudam. O que você planejou pode não sair como esperado. Mas se vocês dois estão caminhando na mesma direção, o caminho sempre vale a pena.</p>
+        </div>
+        <div class="reflex-card reveal" style="background:var(--off-white);transition-delay:.2s">
+          <div class="reflex-card-num">C</div>
+          <span class="reflex-card-icon">⏳</span>
+          <h3>O presente é o único presente real</h3>
+          <p>Você não pode amar no passado nem no futuro. Só agora. Silencie o que não importa e seja inteiramente onde você está — com quem você está.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== PAGE 2: IDEIAS ===================== -->
+<div class="page" id="page-mensagens">
+
+  <div class="msg-cover">
+    <div class="msg-cover-inner">
+      <div class="section-eyebrow">Para inspirar</div>
+      <h2>Ideias para um dia<br><em>inesquecível</em></h2>
+      <p class="msg-cover-sub">
+        Presentes, programas e gestos — do mais simples ao mais elaborado. Sem precisar gastar muito, só precisar se importar de verdade.
+      </p>
+    </div>
+  </div>
+
+  <!-- FILTRO DE CATEGORIAS -->
+  <div style="background:var(--ink);padding:0 5vw;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;gap:0;border-bottom:2px solid rgba(255,255,255,0.08);">
+      <button class="cat-tab active" onclick="filtrar('todos')">Todos</button>
+      <button class="cat-tab" onclick="filtrar('gestos')">✦ Gestos</button>
+      <button class="cat-tab" onclick="filtrar('programas')">✦ Programas</button>
+      <button class="cat-tab" onclick="filtrar('presentes')">✦ Presentes</button>
+    </div>
+  </div>
+
+  <!-- IDEIAS GRID -->
+  <section class="section" style="padding-top:60px">
+    <div class="wrap">
+
+      <!-- GESTOS -->
+      <div class="ideas-section" data-cat="gestos">
+        <div class="ideas-section-header reveal">
+          <div class="section-eyebrow">Gestos</div>
+          <h2 class="section-title">Pequenos atos que <em>dizem muito</em></h2>
+        </div>
+        <div class="ideas-grid">
+
+          <div class="idea-card reveal">
+            <div class="idea-tag">Gesto · Simples</div>
+            <span class="idea-icon">📝</span>
+            <h3>Bilhetinho escondido</h3>
+            <p>Escreva três coisas que você admira na pessoa e deixe escondido em lugares que ela vai encontrar ao longo do dia — bolso do casaco, dentro do sapato, na carteira.</p>
+            <div class="idea-level">Nível de esforço: ★☆☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.07s">
+            <div class="idea-tag">Gesto · Afetivo</div>
+            <span class="idea-icon">🎵</span>
+            <h3>Playlist de vocês dois</h3>
+            <p>Monte uma playlist com as músicas que marcaram momentos da relação de vocês. Mande com uma mensagem contando por que escolheu cada uma. Isso dura para sempre.</p>
+            <div class="idea-level">Nível de esforço: ★☆☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.14s">
+            <div class="idea-tag">Gesto · Especial</div>
+            <span class="idea-icon">✍️</span>
+            <h3>Carta escrita à mão</h3>
+            <p>Sente, pega um papel e escreve. Sem ajuda, sem rascunho digital. Imperfeita, com rasura, com a sua letra. Cartas assim são guardadas para sempre.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.21s">
+            <div class="idea-tag">Gesto · Criativo</div>
+            <span class="idea-icon">🗺️</span>
+            <h3>Mapa de memórias</h3>
+            <p>Desenhe ou imprima um mapa marcando os lugares que foram importantes pra vocês dois. Primeiro encontro, primeira viagem, o lugar favorito de vocês. Emoldure ou cole num caderno.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.28s">
+            <div class="idea-tag">Gesto · Surpresa</div>
+            <span class="idea-icon">🌅</span>
+            <h3>Acorde a pessoa antes do sol nascer</h3>
+            <p>Leve para um lugar alto ou aberto e assistam ao amanhecer juntos. Leve café e um cobertor. Não precisa de mais nada — o momento faz tudo sozinho.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.35s">
+            <div class="idea-tag">Gesto · Íntimo</div>
+            <span class="idea-icon">🕯️</span>
+            <h3>Noite sem telas</h3>
+            <p>Proponha uma noite sem celular, sem TV, sem streaming. Só vocês dois — com um jogo de cartas, uma conversa longa ou simplesmente música e silêncio compartilhado.</p>
+            <div class="idea-level">Nível de esforço: ★☆☆</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="ideas-divider"></div>
+
+      <!-- PROGRAMAS -->
+      <div class="ideas-section" data-cat="programas">
+        <div class="ideas-section-header reveal">
+          <div class="section-eyebrow">Programas</div>
+          <h2 class="section-title">O que fazer <em>juntos</em></h2>
+        </div>
+        <div class="ideas-grid">
+
+          <div class="idea-card reveal">
+            <div class="idea-tag">Programa · Gastronômico</div>
+            <span class="idea-icon">🍳</span>
+            <h3>Cozinhar juntos em casa</h3>
+            <p>Escolham uma receita que nenhum dos dois já fez antes. Comprem os ingredientes, coloquem música, cozinhem com calma. O processo já é o programa — não só o resultado.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.07s">
+            <div class="idea-tag">Programa · Cultural</div>
+            <span class="idea-icon">🎨</span>
+            <h3>Exposição ou mostra de arte</h3>
+            <p>Muitas cidades têm exposições gratuitas ou de entrada baixa. Combinem de ir sem pressa, comentar o que estão vendo e tomar algo depois. Cultura aproxima.</p>
+            <div class="idea-level">Nível de esforço: ★☆☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.14s">
+            <div class="idea-tag">Programa · Aventura</div>
+            <span class="idea-icon">🚴</span>
+            <h3>Passeio de bicicleta ou trilha</h3>
+            <p>Escolham um percurso novo — um parque, uma ciclovia, uma trilha leve. Ar livre, conversa sem destino e um lanche no meio do caminho fazem um dia incrível.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.21s">
+            <div class="idea-tag">Programa · Relaxante</div>
+            <span class="idea-icon">♟️</span>
+            <h3>Tarde de jogos em casa</h3>
+            <p>Resgate os jogos de tabuleiro ou de cartas que vocês gostam. Monte uma mesa confortável, faça pipoca e dediquem uma tarde inteira jogando, rindo e competindo.</p>
+            <div class="idea-level">Nível de esforço: ★☆☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.28s">
+            <div class="idea-tag">Programa · Novo</div>
+            <span class="idea-icon">🎸</span>
+            <h3>Aula de algo juntos</h3>
+            <p>Uma aula de dança, culinária, cerâmica ou qualquer coisa que os dois nunca fizeram. Aprender juntos cria cumplicidade — e muita história pra contar depois.</p>
+            <div class="idea-level">Nível de esforço: ★★★</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.35s">
+            <div class="idea-tag">Programa · Noturno</div>
+            <span class="idea-icon">🌃</span>
+            <h3>Jantar num lugar novo</h3>
+            <p>Pesquise um restaurante que nenhum dos dois já foi — culinária diferente, bairro novo, ambiente que vocês nunca experimentaram. A novidade já transforma a noite.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="ideas-divider"></div>
+
+      <!-- PRESENTES -->
+      <div class="ideas-section" data-cat="presentes">
+        <div class="ideas-section-header reveal">
+          <div class="section-eyebrow">Presentes</div>
+          <h2 class="section-title">Dar de um jeito <em>que importa</em></h2>
+        </div>
+        <div class="ideas-grid">
+
+          <div class="idea-card reveal">
+            <div class="idea-tag">Presente · Feito à mão</div>
+            <span class="idea-icon">📸</span>
+            <h3>Álbum de fotos impresso</h3>
+            <p>Selecione as fotos mais especiais de vocês, imprima e monte um álbum físico com anotações à mão em cada página. Um objeto que vai ser guardado por muito tempo.</p>
+            <div class="idea-level">Nível de esforço: ★★★</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.07s">
+            <div class="idea-tag">Presente · Experiência</div>
+            <span class="idea-icon">🌊</span>
+            <h3>Experiência que vocês sempre adiaram</h3>
+            <p>Aquela viagem de fim de semana que fica na lista, o passeio de barco, o spa, o show que vocês nunca foram. Presenteie com o ingresso ou a reserva — a data fica por conta de vocês.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.14s">
+            <div class="idea-tag">Presente · Personalizado</div>
+            <span class="idea-icon">🖼️</span>
+            <h3>Retrato ou ilustração do casal</h3>
+            <p>Encomende a um artista local ou numa plataforma de freelancers uma ilustração do casal. É único, é afetivo e vai ficar na parede como memória de algo que vocês construíram.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.21s">
+            <div class="idea-tag">Presente · Cuidado</div>
+            <span class="idea-icon">🛁</span>
+            <h3>Kit de noite especial em casa</h3>
+            <p>Monte um kit com o que a pessoa gosta — vela aromática, espuma de banho, snacks favoritos, filme pra assistir. Coloque numa cesta e deixe tudo pronto pra uma noite de cuidado.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.28s">
+            <div class="idea-tag">Presente · Simbólico</div>
+            <span class="idea-icon">🌱</span>
+            <h3>Uma planta com significado</h3>
+            <p>Escolha uma planta que represente algo pra vocês — uma que dura anos, que cresce com cuidado. Acompanhe com um bilhete explicando o simbolismo. Simples e inesquecível.</p>
+            <div class="idea-level">Nível de esforço: ★☆☆</div>
+          </div>
+
+          <div class="idea-card reveal" style="transition-delay:.35s">
+            <div class="idea-tag">Presente · Tempo</div>
+            <span class="idea-icon">📅</span>
+            <h3>Voucher de experiências futuras</h3>
+            <p>Crie à mão um caderninho com "cupons" de coisas que você vai fazer juntos: uma tarde de filme escolhida por ela, um jantar surpresa, uma viagem sem destino combinada. O melhor presente é tempo com você.</p>
+            <div class="idea-level">Nível de esforço: ★★☆</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== PAGE 3: ROTEIRO ===================== -->
+<div class="page" id="page-roteiro">
+
+  <div class="rot-cover">
+    <div class="rot-cover-inner">
+      <div class="section-eyebrow light">12 de junho · roteiro</div>
+      <h2>Um dia <em>inteiro</em><br>para amar bem</h2>
+      <p>Não é sobre gastar muito ou planejar tudo. É sobre estar presente do início ao fim — e fazer cada hora contar.</p>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <section class="timeline-section">
+    <div class="tl-inner">
+      <div class="section-eyebrow reveal">Hora a hora</div>
+      <h2 class="section-title reveal">Do amanhecer <em>ao fim da noite</em></h2>
+
+      <div class="tl-grid">
+
+        <!-- linha esquerda col 1 / centro linha / col 2 direita alternados -->
+        <!-- Row 1 -->
+        <div class="tl-item left reveal">
+          <div class="tl-time">07:30</div>
+          <span class="tl-emoji">☕</span>
+          <h3>Café da manhã com intenção</h3>
+          <p>Acorde antes. Prepare o que a pessoa amada gosta. Flores na mesa se tiver. Música suave. O dia começa com um gesto — não com uma notificação.</p>
+        </div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-line-track"></div></div>
+        <div class="tl-item right reveal" style="transition-delay:.08s">
+          <div class="tl-time">09:30</div>
+          <span class="tl-emoji">📝</span>
+          <h3>Escreva antes de sair</h3>
+          <p>Anote três coisas que você mais admira na pessoa. Deixe em algum lugar que ela vai encontrar no decorrer do dia — bolso, espelho, travesseiro.</p>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="tl-item left reveal" style="transition-delay:.12s">
+          <div class="tl-time">11:00</div>
+          <span class="tl-emoji">🚶‍♀️</span>
+          <h3>Passeio sem destino</h3>
+          <p>Saiam para caminhar. Sem google maps, sem objetivo. Parque, rua nova, praça esquecida. O que importa é a conversa e a companhia.</p>
+        </div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-line-track"></div></div>
+        <div class="tl-item right reveal" style="transition-delay:.18s">
+          <div class="tl-time">13:30</div>
+          <span class="tl-emoji">🍽️</span>
+          <h3>Almoço no lugar certo</h3>
+          <p>Aquele restaurante que vocês sempre falam e nunca foram. Ou aquela lanchonete pequeña com muito significado. Sem pressa, sem celular na mesa.</p>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="tl-item left reveal" style="transition-delay:.22s">
+          <div class="tl-time">16:00</div>
+          <span class="tl-emoji">🎬</span>
+          <h3>Tarde de cinema ou exposição</h3>
+          <p>Um filme, uma mostra de arte, um show pequeño. Vivam algo juntos. Experiências criam memórias que objetos nunca conseguem guardar.</p>
+        </div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-line-track"></div></div>
+        <div class="tl-item right reveal" style="transition-delay:.28s">
+          <div class="tl-time">18:30</div>
+          <span class="tl-emoji">🌅</span>
+          <h3>Pôr do sol — presença total</h3>
+          <p>Encontre o melhor ponto que você conseguir. Leve uma bebida favorita. Silencie o celular. Fique. Só isso — fique e esteja lá de verdade.</p>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="tl-item left reveal" style="transition-delay:.32s">
+          <div class="tl-time">20:00</div>
+          <span class="tl-emoji">🕯️</span>
+          <h3>Jantar à luz de velas</h3>
+          <p>Em casa ou fora. Mesa posta, velas acesas, músicas que fazem parte da história de vocês. A comida pode ser simples — o que importa é o clima.</p>
+        </div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-line-track"></div></div>
+        <div class="tl-item right reveal" style="transition-delay:.38s">
+          <div class="tl-time">22:00</div>
+          <span class="tl-emoji">💌</span>
+          <h3>A carta escrita à mão</h3>
+          <p>Entregue a carta. Ou leia em voz alta. Palavras escritas com intenção têm um peso que nenhuma mensagem de celular consegue carregar.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Reflexões finais -->
+  <section class="rot-reflections">
+    <div class="rot-ref-inner">
+      <div class="section-eyebrow reveal">Para não esquecer</div>
+      <h2 class="section-title reveal">O que faz um dia <em>verdadeiramente especial</em></h2>
+      <div class="rot-ref-grid">
+        <div class="rot-ref-box reveal">
+          <div class="rot-ref-n">01</div>
+          <div>
+            <h4>Presença acima de qualquer presente</h4>
+            <p>Silencie o celular. Stories podem esperar. O momento com quem você ama não volta. Presença total é o presente mais raro que existe.</p>
+          </div>
+        </div>
+        <div class="rot-ref-box reveal" style="transition-delay:.08s">
+          <div class="rot-ref-n">02</div>
+          <div>
+            <h4>Detalhes que só você saberia</h4>
+            <p>A música favorita dela no café. A flor que ele mencionou uma vez. O café do jeito certo. São esses detalhes que separam um gesto de um grande gesto.</p>
+          </div>
+        </div>
+        <div class="rot-ref-box reveal" style="transition-delay:.14s">
+          <div class="rot-ref-n">03</div>
+          <div>
+            <h4>O erro faz parte da história</h4>
+            <p>O café pode queimar, o restaurante pode atrasar, a chuva pode aparecer do nada. O que fica na memória é como vocês riram disso juntos.</p>
+          </div>
+        </div>
+        <div class="rot-ref-box reveal" style="transition-delay:.2s">
+          <div class="rot-ref-n">04</div>
+          <div>
+            <h4>Diga. Em voz alta. Olhando nos olhos.</h4>
+            <p>Mandar mensagem é fácil. Dizer de verdade, olhando nos olhos, muda alguma coisa em quem ouve — e em quem fala. Uma vez por ano, no mínimo, faça isso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-logo-area">
+        <a class="logo" href="#" onclick="showPage('home');return false;">
+          <span class="logo-top">12 de junho ♥</span>
+          <span class="logo-bottom">Dia dos Namorados</span>
+        </a>
+        <p class="foot-about">Uma página sobre amar bem — com intenção, presença e palavras que ficam. Porque amar é uma escolha que se renova todo dia.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Páginas</h5>
+        <a href="#" onclick="showPage('home');return false;">Início</a>
+        <a href="#" onclick="showPage('mensagens');return false;">Ideias</a>
+        <a href="#" onclick="showPage('roteiro');return false;">Roteiro do Dia</a>
+      </div>
+      <div class="foot-col">
+        <h5>Nesta página</h5>
+        <a href="#">Reflexões sobre amor</a>
+        <a href="#">Gerador de mensagens</a>
+        <a href="#">Cartas prontas</a>
+        <a href="#">Timeline do dia</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Feito com <span class="foot-heart">♥</span> para o dia dos namorados · 12 de junho de 2026</span>
+      <span>Brasil</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo(0,0);
+  setTimeout(checkReveal, 80);
+}
+
+function checkReveal() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 50)
+      el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', checkReveal);
+document.addEventListener('DOMContentLoaded', () => setTimeout(checkReveal, 80));
+
+function filtrar(cat) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  document.querySelectorAll('.ideas-section').forEach(s => {
+    if (cat === 'todos' || s.dataset.cat === cat) {
+      s.classList.remove('hidden');
+    } else {
+      s.classList.add('hidden');
+    }
+  });
+
+  document.querySelectorAll('.ideas-divider').forEach(d => {
+    d.style.display = cat === 'todos' ? 'block' : 'none';
+  });
+
+  setTimeout(checkReveal, 80);
+}
+</script>
+</body>
+</html>
